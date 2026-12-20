@@ -1,0 +1,54 @@
+name: GameHub · EdgeOne
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-hub-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .github/deploy/package-lock.json
+      - name: Build game-hub
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          test -s dist/art/moon.png
+      - name: Check EdgeOne authorization
+        id: auth
+        env:
+          HAS_TOKEN: ${{ secrets.EDGEONE_API_TOKEN != '' }}
+        run: |
+          echo "ready=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_TOKEN" != true ]; then
+            echo "::warning::EDGEONE_API_TOKEN is missing. Build only, no upload."
+            echo "构建通过，尚未发布。请设置 EDGEONE_API_TOKEN 后重新运行。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Install deployment SDK
+        if: steps.auth.outputs.ready == 'true'
+        run: npm ci --prefix .github/deploy --ignore-scripts
+      - name: Deploy game-hub to EdgeOne
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT_ID: ${{ vars.EDGEONE_PROJECT_ID }}
+        run: node .github/deploy/publish.mjs

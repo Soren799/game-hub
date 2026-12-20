@@ -1,0 +1,9 @@
+{
+  "name": "game-hub-deploy",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@edgeone/makers-sdk": "0.5.5",
+    "game-hub": "file:../.."
+  }
+}
