@@ -43,8 +43,8 @@ function Details({ game, saved, toggle, close }: {
         </div>
         <p className="summary">{game.description}</p>
         <div className="flex items-center justify-between gap-2">
-          <span className="status">示例展示 · 待接入</span>
-          <button className="primary" onClick={toggle} aria-pressed={saved}>
+          {game.url ? <a className="primary" href={game.url}>开始游戏<ArrowUpRight /></a> : <span className="status">示例展示 · 待接入</span>}
+          <button className={game.url ? "secondary" : "primary"} onClick={toggle} aria-pressed={saved}>
             <Heart fill={saved ? 'currentColor' : 'none'} />{saved ? '已收藏' : '加入收藏'}
           </button>
         </div>
@@ -76,9 +76,15 @@ function App() {
     setTab(index)
     window.scrollTo({ top: 0 })
   }
+  const remember = (game: Game) => {
+    const next = [game.id, ...recent.filter(id => id !== game.id)]
+    setRecent(next)
+    // Persist before a direct navigation leaves the lobby.
+    try { localStorage.setItem('gamehub:recent', JSON.stringify(next)) } catch { /* 本次记录仍可用 */ }
+  }
   const open = (game: Game) => {
     setSelected(game)
-    setRecent(prev => [game.id, ...prev.filter(id => id !== game.id)])
+    remember(game)
   }
   const toggle = (game: Game) => setSaved(prev => prev.includes(game.id)
     ? prev.filter(id => id !== game.id) : [game.id, ...prev])
@@ -138,7 +144,9 @@ function App() {
           <h1>{hero.title}</h1>
           <p>{hero.description}</p>
           <div className="flex items-center gap-3">
-            <button className="primary" onClick={() => open(hero)}>查看详情<ArrowUpRight /></button>
+            {hero.url
+              ? <a className="primary" href={hero.url} onClick={() => remember(hero)}>开始游戏<ArrowUpRight /></a>
+              : <button className="primary" onClick={() => open(hero)}>查看详情<ArrowUpRight /></button>}
             {favorite(hero)}
           </div>
         </div>
@@ -168,7 +176,10 @@ function App() {
         <div className={'collection ' + (list ? 'rows' : 'tiles')}>
           {visible.map(game => <article className="game" key={game.id}>
             <button className="show" onClick={() => open(game)} aria-label={'查看' + game.title}>
-              <div className="frame"><img src={cover(game)} className={'art ' + game.id} alt="" /></div>
+              <div className="frame">
+                <img src={cover(game)} className={'art ' + game.id} alt="" />
+                <span className={'game-status' + (game.url ? ' playable' : '')}>{game.url ? '可玩' : '示例'}</span>
+              </div>
               <div className="info">
                 <h3>{game.title}</h3>
                 <span>{game.category}</span>
@@ -186,7 +197,7 @@ function App() {
         </div>}
       </section>
     </main>
-    <footer className="wrap flex items-center justify-between"><span>GameHub</span><span>示例游戏仅供展示</span></footer>
+    <footer className="wrap flex items-center justify-between"><span>GameHub</span><span>标有「示例」的游戏尚未接入</span></footer>
     {selected && <Details game={selected} saved={saved.includes(selected.id)}
       toggle={() => toggle(selected)} close={() => setSelected(undefined)} />}
   </>

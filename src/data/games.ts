@@ -1,4 +1,4 @@
-// 大厅展示用的示例资料。id 同时用于封面文件名与本地收藏记录。
+// 游戏资料。id 同时用于封面文件名与本地收藏记录。url 存在时可在线游玩。
 export const categories = ['全部', '动作', '休闲', '益智', '街机'] as const
 export type Category = typeof categories[number]
 export type Game = {
@@ -7,19 +7,25 @@ export type Game = {
   category: Exclude<Category, '全部'>
   description: string
   featured?: number
+  url?: string
 }
 
 export const games: Game[] = [
   {
-    id: 'drive', title: '落日飞驰', category: '街机', featured: 2,
+    id: 'mochi-house', title: '捏捏屋', category: '休闲', featured: 1,
+    url: '/games/mochi-house/',
+    description: '捏碎脆皮，揉开柔软内芯，体验 16 种甜点的声音与触感。'
+  },
+  {
+    id: 'drive', title: '落日飞驰', category: '街机', featured: 3,
     description: '沿着棕榈树下的海岸公路，追赶地平线上的最后一缕阳光。'
   },
   {
-    id: 'slime', title: '史莱姆弹跳', category: '休闲', featured: 3,
+    id: 'slime', title: '史莱姆弹跳', category: '休闲', featured: 4,
     description: '带着头顶的小芽，在林间蹦蹦跳跳，寻找藏在树梢的露珠。'
   },
   {
-    id: 'orbit', title: '星际突围', category: '动作', featured: 4,
+    id: 'orbit', title: '星际突围', category: '动作', featured: 5,
     description: '驾驶星际战机，穿过密集的陨石带，飞向蓝色星球。'
   },
   {
@@ -27,7 +33,7 @@ export const games: Game[] = [
     description: '记住每张卡片下的水果，帮它们找到一模一样的伙伴。'
   },
   {
-    id: 'moon', title: '月影忍者', category: '动作', featured: 1,
+    id: 'moon', title: '月影忍者', category: '动作', featured: 2,
     description: '穿梭于月下的屋檐，在樱花飘落前抵达天守阁。'
   },
   {

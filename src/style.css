@@ -217,3 +217,20 @@ dialog .close { position: absolute; top: 13px; right: 13px }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+/* Playable games and their actual artwork */
+.primary, .secondary { text-decoration: none }
+a.primary:focus-visible { outline: 3px solid #d9c9ff; outline-offset: 3px }
+a.primary svg { width: 19px; height: 19px; flex-shrink: 0 }
+.secondary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding-inline: 15px; border: 1px solid #ffffff26; border-radius: 12px; font-weight: 600 }
+.secondary[aria-pressed=true] { color: #ff90b1 }
+.secondary:hover { background: #ffffff12 }
+.frame { position: relative }
+.game-status { position: absolute; top: 12px; left: 12px; display: inline-flex; padding: 3px 8px; border-radius: 6px; background: #15141fda; color: #e4e0ee; font-size: 12px; font-weight: 650 }
+.game-status.playable { background: #125847eb; color: #defceb }
+.art.mochi-house, .scene.mochi-house img { image-rendering: auto }
+.scene.mochi-house { background: #302037 }
+.scene.mochi-house img { object-position: center }
+@media(max-width:700px) {
+  .game-status { top: 7px; left: 7px; padding: 2px 5px; font-size: 11px }
+  .scene.mochi-house img { object-position: center; height: 86% }
+}

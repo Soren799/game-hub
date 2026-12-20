@@ -1,6 +1,6 @@
 # GameHub 游戏大厅
 
-这是本地展示用的 React、TypeScript 和 Vite 项目。首页包含 8 个虚构的游戏条目和本地像素插画，仅供预览布局和交互。未接入游戏或账号。
+这是使用 React、TypeScript 和 Vite 的个人小游戏大厅。已上线捏捏屋，原有 8 个示例条目用于展示大厅界面。
 
 ## 本地运行
 
@@ -15,9 +15,15 @@
 - 每个条目使用唯一且稳定的 id。收藏和最近浏览存在当前浏览器、当前地址的 localStorage，未上传至服务器。
 - 按 / 聚焦搜索，按 Esc 清空当前搜索或关闭详情。
 
+## 接入独立网页游戏
+
+将可直接运行的静态游戏放在 `public/games/<id>/` 下，入口为 `index.html`，其余资源使用该目录内的相对路径。然后在游戏信息中设置 `url: '/games/<id>/'` 并添加对应封面。
+
+捏捏屋采用其独立 HTML 导出版，在 [public/games/mochi-house/index.html](public/games/mochi-house/index.html) 中保留游戏逻辑并添加了返回大厅链接。
+
 ## GitHub Actions 自动发布
 
-[线上大厅](https://game-hub.edgeone.dev/) · [部署记录](https://github.com/Soren799/game-hub/actions/workflows/deploy-edgeone.yml)
+[线上大厅](https://play.7991111.xyz/) · [部署记录](https://github.com/Soren799/game-hub/actions/workflows/deploy-edgeone.yml)
 
 推送到 main 分支后，GitHub Actions 使用 Node 22 构建，将 dist 发布到独立的 game-hub 项目。也可以从 Actions 手动运行。检查 Deploy game-hub to EdgeOne 步骤是否成功。若缺少密钥，工作流会跳过发布，仅验证构建。
 
