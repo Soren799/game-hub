@@ -1,0 +1,33 @@
+name: GameHub · Custom domain
+on:
+  workflow_dispatch:
+    inputs:
+      bind:
+        description: Add play.7991111.xyz to production if missing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: game-hub-domain
+
+jobs:
+  domain:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Soren799/game-hub'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: npm ci --prefix .github/deploy --ignore-scripts
+      - name: Check production domain
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT_ID: ${{ vars.EDGEONE_PROJECT_ID }}
+          BIND: ${{ inputs.bind }}
+        run: node .github/deploy/domain.mjs
