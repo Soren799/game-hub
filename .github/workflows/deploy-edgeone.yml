@@ -2,6 +2,15 @@ name: GameHub · EdgeOne
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package*.json'
+      - 'tsconfig*.json'
+      - 'vite.config.*'
+      - 'scripts/check-version.mjs'
+      - '.github/deploy/**'
   workflow_dispatch:
 
 permissions:
@@ -13,7 +22,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'Soren799/game-hub'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,9 +39,10 @@ jobs:
       - name: Build game-hub
         run: |
           npm ci
-          npm run build
+          npm run check
           test -s dist/index.html
-          test -s dist/art/moon.png
+          test -s dist/art/mochi-house.png
+          test -s dist/games/mochi-house/index.html
       - name: Check EdgeOne authorization
         id: auth
         env:

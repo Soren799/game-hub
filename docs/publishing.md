@@ -17,7 +17,7 @@
 
 [线上大厅](https://play.7991111.xyz/) · [部署记录](https://github.com/Soren799/game-hub/actions/workflows/deploy-edgeone.yml)
 
-默认推送到 main 分支后，GitHub Actions 使用 Node 22 构建，将 dist 发布到独立的 game-hub 项目。也可以从 Actions 手动运行。检查 Deploy game-hub to EdgeOne 步骤是否成功。若缺少密钥，工作流会跳过发布，仅验证构建。
+向 main 推送应用、构建配置或部署脚本的改动后，GitHub Actions 使用 Node 22 构建，将 dist 发布到独立的 game-hub 项目。也可以从 Actions 手动运行。检查 Deploy game-hub to EdgeOne 步骤是否成功。若缺少密钥，工作流会跳过发布，仅验证构建。
 
 - 仓库变量 `EDGEONE_PROJECT_ID` 已绑定目标项目。不要删除该变量或改为日记站的 ID。
 - 部署令牌保存在仓库 Secret `EDGEONE_API_TOKEN`。到期后在原工作空间新建令牌，更新密钥并重新运行工作流。请勿把令牌写入代码或前端环境变量。

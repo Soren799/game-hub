@@ -1,6 +1,34 @@
+# Dependencies, builds and local checks
 node_modules/
 dist/
-*.log
-.env*
-.edgeone/
+dist-ssr/
+coverage/
+.vite/
 .check/
+*.tsbuildinfo
+logs/
+*.log
+*.local
+.env*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
+keystore/
+.edgeone/
+.reasonix/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

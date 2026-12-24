@@ -37,3 +37,9 @@ npm run dev
 | [scripts](scripts/) | 像素插画绘制脚本 |
 
 [更新记录](https://github.com/Soren799/game-hub/commits/main/)　·　[部署记录](https://github.com/Soren799/game-hub/actions/workflows/deploy-edgeone.yml)
+
+## 参与开发与许可
+
+[开发与发布](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [第三方组件与素材](THIRD_PARTY.md)
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。第三方组件与素材保留各自的许可条款。
